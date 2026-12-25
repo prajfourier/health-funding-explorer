@@ -2,7 +2,7 @@
 
 ## Scope
 
-The starter application is an exploratory search-based award viewer. For the proposal, use it to demonstrate feasibility, not to make population-level claims. The actual research must establish a documented health-research inclusion rule, a bounded time interval, a crosswalk to an existing topic or disease classification, and sensitivity analyses.
+The starter application is an exploratory search-based award viewer. The actual research must establish a documented health-research inclusion rule, a bounded time interval, a crosswalk to an existing topic or disease classification, and sensitivity analyses.
 
 ## Unit of analysis
 
@@ -10,15 +10,11 @@ One unique OpenAlex award identifier is one dashboard observation. This is not a
 
 ## Monetary fields
 
-Use the documented `amount_usd` value as recorded, nominal USD and retain `amount_usd_basis`. Do not treat missing amounts as zero. The prototype sums values only for rows without an explicit component or sub-award relationship. Incomplete hierarchy metadata means the sum is potentially biased and should not be presented as global funding or spending. Annual cash disbursements, inflation adjustment and actual expenditures require different data and validation.
-
-Report amount availability as (known amounts)/(all selected records) beside monetary summaries.
+Use the documented `amount_usd` value as recorded, nominal USD and retain `amount_usd_basis`. Do not treat missing amounts as zero. The prototype sums values only for rows without an explicit component or sub-award relationship. Incomplete hierarchy metadata means the sum is potentially biased and should not be presented as global funding or spending. Annual cash disbursements, inflation adjustment and actual expenditures require different data and validation. Report amount availability as (known amounts)/(all selected records) beside monetary summaries.
 
 ## Geography
 
 Prefer available `recipient_countries` codes; otherwise use the country codes of matched `institution_awarded` records as a proxy. Assign a record to one country only when there is one distinct country code in the selected basis; multiple codes are assigned to a "Multiple" bucket and missing codes remain missing. This avoids multiplying award counts. The approach is not a method for allocating funding amounts across countries and is not proof of where a research activity is conducted.
-
-For a thesis, validate the geographic proxy, add a versioned World Bank income classification and examine sensitivity to the source evidence. Keep country coverage and unknown assignments visible.
 
 ## Research scope and topics
 
